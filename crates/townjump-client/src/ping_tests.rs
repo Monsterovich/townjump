@@ -107,6 +107,28 @@ mod found {
     }
 
     #[tokio::test]
+    async fn udp_both_in_the_record_gives_protocol_tcp_plus_udp() {
+        // townjump extension: `--udp both`.
+        let factory = MockFactory::new();
+        publish(
+            &factory,
+            PUBLIC_PK,
+            r#"{"host":"127.0.0.1","udp":"both","port":53}"#,
+            1,
+        )
+        .await;
+        let got = within("ping", ping(&factory, PUBLIC_Z32))
+            .await
+            .expect("ping");
+        let keys = [
+            ("host", text("127.0.0.1")),
+            ("udp", text("both")),
+            ("port", num(53.0)),
+        ];
+        assert_eq!(got, Some(found_record(&keys, "tcp+udp")));
+    }
+
+    #[tokio::test]
     async fn empty_object_record_gives_just_protocol_tcp() {
         let factory = MockFactory::new();
         publish(&factory, DERIVED_PK, "{}", 1).await;

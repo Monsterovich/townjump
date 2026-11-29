@@ -98,6 +98,7 @@ townjump --help [filemanager] | --version
 | `--host <address>` | Server: the local address to forward to (default `127.0.0.1`). Client: the address to listen on. |
 | `--port <port>` | Client: the local port to listen on (default `8989`, or the one the server advertises). |
 | `--udp` | Forward UDP instead of TCP. Both sides must use it. |
+| `--udp both` | Forward TCP and UDP on the same port with one key (townjump only, see [docs/usage.md](docs/usage.md)). |
 | `--key <key>` | Server: use a fixed secret, so the connection string survives restarts. |
 | `--public` | Use a public key (see below). |
 | `--lookup <key>` | Print what the server advertises in the DHT, without connecting. |

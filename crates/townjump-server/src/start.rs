@@ -4,7 +4,7 @@ use crate::server::{HolesailServer, Running, key_of};
 use crate::{args::ServerArgs, error::ServerError, listen::listen_now, record, refresh, seed};
 use std::sync::Arc;
 use townjump_dht::{Dht, Firewall, KeyPair, ServerOpts};
-use townjump_jsval::record_json;
+use townjump_jsval::{Transport, record_json};
 use townjump_keys::{fingerprint, key_pair_from_seed};
 
 impl<D: Dht> HolesailServer<D> {
@@ -70,12 +70,11 @@ impl<D: Dht> HolesailServer<D> {
 
     fn acceptor(&self, running: &Running<D>) -> Acceptor {
         let args = &running.args;
-        let udp = args.udp.as_ref().is_some_and(|v| v.truthy());
         Acceptor::new(
             self.logger.clone(),
             args.host.clone(),
             args.port.clone(),
-            udp,
+            Transport::of(args.udp.as_ref()),
         )
     }
 

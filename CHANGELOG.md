@@ -3,6 +3,12 @@
 All notable changes are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and the project uses [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+- New: `--udp both` shares TCP and UDP on the same port with one key (townjump only). The server publishes
+  `"udp":"both"` in its record; the client then listens for TCP and UDP on one local port. Each DHT stream starts with
+  a one-byte tag (`0x01` TCP, `0x02` UDP), so this mode does not work with Holesail peers.
+
 ## 0.1.27
 
 - Fix: when the receiver holds more than 50 out-of-order ranges, an acknowledgement now carries the 50 most recently
